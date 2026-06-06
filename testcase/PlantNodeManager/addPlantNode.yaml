@@ -1,0 +1,54 @@
+- baseInfo:
+    api_name: 新增种植节点
+    url: /user/plantNode/addPlantNode
+    method: POST
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常新增 - 使用种植计划ID
+    - case_name: 新增_备料节点
+      json:
+        planId: ${get_extract_data(newPlanId)}
+        nodeType: "test-备料"
+        nodeName: "test-培养料准备"
+        planTime: "2026-03-05 09:00:00"
+        remindTime: "2026-03-04 08:00:00"
+        remark: "test-提前一天提醒"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+      extract:
+        newNodeId: $.data.nodeId
+
+    # 异常场景1：缺少必填参数-planId
+    - case_name: 新增_缺少planId
+      json:
+        nodeType: "test-接种"
+        nodeName: "test-测试节点"
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景2：缺少必填参数-节点类型
+    - case_name: 新增_缺少节点类型
+      json:
+        planId: ${get_extract_data(newPlanId)}
+        nodeName: "test-测试节点"
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景3：提醒时间晚于计划时间
+    - case_name: 新增_时间逻辑错误
+      json:
+        planId: ${get_extract_data(newPlanId)}
+        nodeType: "test-测试"
+        nodeName: "test-时间错误节点"
+        planTime: "2026-03-05 09:00:00"
+        remindTime: "2026-03-06 09:00:00"
+      validation:
+        - ne:
+            code: 0

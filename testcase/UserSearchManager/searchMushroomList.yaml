@@ -1,0 +1,29 @@
+- baseInfo:
+    api_name: 搜索菌种列表
+    url: /user/search/searchMushroomList
+    method: GET
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常搜索 - 按名称模糊搜索
+    - case_name: 搜索_按菌种名称
+      params:
+        mushroomName: "test-蘑菇"
+        pageNum: 1
+        pageSize: 10
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+
+    # 搜索不存在的菌种
+    - case_name: 搜索_不存在的菌种
+      params:
+        mushroomName: "test-不存在的菌种xxxxx"
+        pageNum: 1
+        pageSize: 10
+      validation:
+        - eq:
+            code: 0

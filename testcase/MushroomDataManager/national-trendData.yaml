@@ -1,0 +1,25 @@
+- baseInfo:
+    api_name: 省份菌种产值查询
+    url: /user/data/national-trend/{categoryId}
+    method: GET
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常查询-食用菌类别
+    - case_name: 查询_食用菌产值数据
+      params:
+        categoryId: 1
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+
+    # 查询不存在的类别
+    - case_name: 查询_不存在的类别ID
+      params:
+        categoryId: 999999
+      validation:
+        - ne:
+            code: 0

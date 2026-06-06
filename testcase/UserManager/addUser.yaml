@@ -1,0 +1,70 @@
+- baseInfo:
+    api_name: 新增用户
+    url: /admin/user/addUser
+    method: POST
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 正常新增 - 普通用户
+    - case_name: 新增_普通用户
+      json:
+        username: "test-user-001"
+        password: "Test123456"
+        userType: 1
+        email: "test-user-001@example.com"
+        userStatus: 0
+        introduction: "test-测试用户"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "添加成功"
+      extract:
+        newUserId: $.data.userId
+
+    # 正常新增 - 科普号
+    - case_name: 新增_待认证科普号
+      json:
+        username: "test-popsci-001"
+        password: "PopSci@123"
+        userType: 2
+        email: "test-popsci-001@example.com"
+        userStatus: 0
+        certificateNum: "test-CERT2026001"
+        affiliateUnit: "test-测试单位"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "添加成功"
+      extract:
+        newUserId: $.data.userId
+
+    # 异常场景1：缺少必填参数-用户名
+    - case_name: 新增_缺少用户名
+      json:
+        password: "Test123456"
+        email: "test-no-username@example.com"
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景2：缺少必填参数-邮箱
+    - case_name: 新增_缺少邮箱
+      json:
+        username: "test-no-email"
+        password: "Test123456"
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景3：邮箱格式错误
+    - case_name: 新增_邮箱格式错误
+      json:
+        username: "test-bad-email"
+        password: "Test123456"
+        email: "invalid-email-format"
+      validation:
+        - ne:
+            code: 0

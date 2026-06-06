@@ -1,0 +1,108 @@
+- baseInfo:
+    api_name: 病虫害管理 - 添加数据
+    url: /admin/diseasePest/addDiseasePest
+    method: post
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 添加病害-完整数据
+    - case_name: 添加病害_完整字段
+      json:
+        diseaseName: "test-diseaseOne"
+        brief: "test-青霉病是杏鲍菇的常见病，一般为零星发生，严重时显著影响产量和质量。"
+        itemType: "DISEASE"
+        symptom: "病菌多侵染生长衰弱的子实体和幼菇。子实体受害后多在病部形成边缘白色、中央灰绿色至淡蓝色的绒霉斑，以后变为灰绿色粉状霉。"
+        pathogen: "病原为半知菌青霉菌真菌 Peniclliumsp."
+        infection: "青霉菌为寄生菌，可寄生或腐生于多种有机质上。"
+        occurrenceRule: "生长正常的食用菌一般会发病，只有当培养料酸性过强、含水量低、空气干燥时会引起发病。"
+        prevention: "(1) 农业防治：拌料时加入干料重 1% 的生石灰。(2) 药剂防治：发病期喷施 50% 多？福？溴菌可湿性粉剂 800 倍液。"
+        morphology: null
+        habits: null
+        mushroomIds: [ 27 ]
+      validation:
+        - contains: { "message": "操作成功" }
+        - eq: { "code": 0 }
+      extract:
+        diseaseId: $.data.id
+
+    # 添加虫害-完整数据
+    - case_name: 添加虫害_含形态习性
+      json:
+        diseaseName: "test-pestOne"
+        brief: "test-兰氏布伦螨属脾螨目微离螨科，是蘑菇生产上的重要害虫。在我国，大发生年一般可造成 10%-20% 的损失。"
+        itemType: "PEST"
+        symptom: "以幼螨和成螨取食菌丝及子实体，常群集为害。蘑菇受害后，菌丝断裂老化，几乎无绒毛状菌丝，培养料发霉变臭。"
+        pathogen: null
+        infection: "螨体微小，因此可附于昆虫体上扩散，也可随风飘散，还可以通过人体、工具等进行传播。"
+        occurrenceRule: null
+        prevention: "(1) 栽培防治：杜绝菌种带螨是关键。(2) 药剂防治：可用磷化铝熏蒸，每立方米空间用磷化铝 10 克。"
+        morphology: "雌成螨黄白至红褐色，长椭圆形，第 4 对足 45 节，第 3 对足结节三角形。雄成螨体较雌螨小，短而宽阔。"
+        habits: "整个世代分为卵、幼螨 (包括休眠体)、成螨 3 个阶段。成螨取食约 7 天之后开始产卵，数十粒卵堆叠在成螨腹部末端。"
+        mushroomIds: [ 29 ]
+      validation:
+        - contains: { "message": "操作成功" }
+        - eq: { "code": 0 }
+    
+    # 最小化数据-仅必填项
+    - case_name: 添加_仅必填字段
+      json:
+        diseaseName: "adminadminadminadminadadad"
+        itemType: "PEST"
+      validation:
+        - contains: { "message": "操作成功" }
+        - eq: { "code": 0 }
+    
+    # 名称为空校验
+    - case_name: 添加_名称为空
+      json:
+        diseaseName: ""
+        itemType: "DISEASE"
+        brief: "测试简介"
+      validation:
+        - contains: { "message": "病虫害名称不能为空" }
+        - ne: { "code": 0 }
+    
+    # 类型为空校验
+    - case_name: 添加_类型为空
+      json:
+        diseaseName: "test_pest_no_type"
+        brief: "测试简介"
+      validation:
+        - contains: { "message": "病虫害类型不能为空" }
+        - ne: { "code": 0 }
+    # 名称长度边界值
+    - case_name: 添加_名称最大长度
+      json:
+        diseaseName: "test-名称最大长度测试这是一段非常长的病虫害名称用于测试系统对超长文本的处理能力验证数据库字段长度限制是否有效"
+        itemType: "DISEASE"
+        brief: "名称长度边界值测试"
+      validation:
+        - contains: { "message": "操作成功" }
+        - eq: { "code": 0 }
+    
+    # 关联多个菌种
+    - case_name: 添加_多菌种关联
+      json:
+        diseaseName: "test-多菌种关联测试病害"
+        itemType: "DISEASE"
+        mushroomIds: [ 4, 5, 6, 7, 8, 9, 10]
+        brief: "test-测试一个病虫害可以关联多个菌种的功能"
+        symptom: "多种菌种都会感染此病害"
+      validation:
+        - contains: { "message": "操作成功" }
+        - eq: { "code": 0 }
+      extract:
+        diseaseId: $.data.id
+        mushroomCount: $.data.mushroomIds.size()
+    
+    # 不关联菌种
+    - case_name: 添加_无关联菌种
+      json:
+        diseaseName: "test-无关联菌种测试"
+        itemType: "DISEASE"
+        mushroomIds: []
+        brief: "test-有些病虫害可能不特定关联某个菌种"
+      validation:
+        - contains: { "message": "操作成功" }
+        - eq: { "code": 0 }

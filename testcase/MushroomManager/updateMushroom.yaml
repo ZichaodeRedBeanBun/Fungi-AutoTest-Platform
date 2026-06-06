@@ -1,0 +1,48 @@
+- baseInfo:
+    api_name: 编辑菌种
+    url: /admin/mushroom/updateMushroom
+    method: PUT
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 正常更新 - 使用新增时提取的ID
+    - case_name: 更新_修改菌种基本信息
+      json:
+        id: ${get_extract_data(newMushroomId)}
+        mushroomName: "test-松茸修订版"
+        intro: "test-更新后的简介：松茸是珍贵的野生食用菌"
+        contentEnvironment: "test-更新后的环境要求：生长在海拔2000-4000米"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+
+    # 异常场景1：缺少必填参数-ID
+    - case_name: 更新_缺少菌种ID
+      json:
+        mushroomName: "test-测试名称"
+        intro: "test-测试简介"
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景2：更新不存在的ID
+    - case_name: 更新_ID不存在
+      json:
+        id: 999999
+        mushroomName: "test-不存在的菌种"
+        intro: "test-测试简介"
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景3：更新时字段值过长
+    - case_name: 更新_简介内容过长
+      json:
+        id: ${get_extract_data(newMushroomId)}
+        intro: "test-abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz"
+      validation:
+        - ne:
+            code: 0

@@ -1,0 +1,19 @@
+- baseInfo:
+    api_name: 审核科普作者
+    url: /admin/popsciAuthor/auditPopSciAuthor
+    method: PUT
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 审核通过 - 使用新增时提取的ID
+    - case_name: 审核_通过科普作者认证
+      json:
+        userId: ${get_extract_data(newAuthorId)}
+        auditStatus: 1
+        auditRemark: "test-审核通过，资质符合要求"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"

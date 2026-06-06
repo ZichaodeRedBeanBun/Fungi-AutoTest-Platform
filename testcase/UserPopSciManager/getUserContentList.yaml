@@ -1,0 +1,39 @@
+- baseInfo:
+    api_name: 查询用户内容列表
+    url: /user/popsci/userContentList
+    method: POST
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常查询
+    - case_name: 查询_分页获取用户内容列表
+      json:
+        userId: 100
+        pageNum: 1
+        pageSize: 10
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+
+    # 按媒体类型筛选
+    - case_name: 查询_仅显示图文内容
+      json:
+        userId: 101
+        mediaType: "imageText"
+        pageNum: 1
+        pageSize: 10
+      validation:
+        - eq:
+            code: 0
+
+    # 缺少必填参数
+    - case_name: 查询_缺少userId
+      json:
+        pageNum: 1
+        pageSize: 10
+      validation:
+        - ne:
+            code: 0

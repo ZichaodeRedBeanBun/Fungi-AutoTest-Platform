@@ -1,0 +1,55 @@
+- baseInfo:
+    api_name: 新增科普作者
+    url: /admin/popsciAuthor/addPopSciAuthor
+    method: POST
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 正常新增 - 待认证科普号
+    - case_name: 新增_待认证科普作者
+      json:
+        username: "test-author-001"
+        password: "Author@123"
+        userType: 2
+        email: "test-author-001@example.com"
+        userStatus: 0
+        certificateNum: "test-CERT-AUTHOR-001"
+        affiliateUnit: "test-测试科研单位"
+        researchField: "test-食用菌栽培技术"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+      extract:
+        newAuthorId: $.data.userId
+
+    # 异常场景1：缺少必填参数-用户名
+    - case_name: 新增_缺少用户名
+      json:
+        userType: 2
+        email: "test-no-username@example.com"
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景2：缺少必填参数-证书编号
+    - case_name: 新增_缺少证书编号
+      json:
+        username: "test-no-cert"
+        userType: 2
+        affiliateUnit: "test-测试单位"
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景3：用户类型错误（传普通用户类型）
+    - case_name: 新增_用户类型错误
+      json:
+        username: "test-wrong-type"
+        userType: 1
+        email: "test-wrong@example.com"
+      validation:
+        - ne:
+            code: 0

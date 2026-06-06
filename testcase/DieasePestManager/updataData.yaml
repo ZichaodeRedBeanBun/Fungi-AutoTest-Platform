@@ -1,0 +1,66 @@
+- baseInfo:
+    api_name: 病虫害管理 - 编辑数据
+    url: /admin/diseasePest/updateDiseasePest
+    method: post
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 编辑-完整数据
+    - case_name: 编辑_完整字段
+      json:
+        id: 75
+        diseaseName: "diseaseOne111"
+        brief: "青霉病是杏鲍菇的常见病，一般为零星发生，严重时显著影响产量和质量。"
+        itemType: "DISEASE"
+        symptom: "病菌多侵染生长衰弱的子实体和幼菇。子实体受害后多在病部形成边缘白色、中央灰绿色至淡蓝色的绒霉斑，以后变为灰绿色粉状霉。"
+        pathogen: "病原为半知菌青霉菌真菌 Peniclliumsp."
+        infection: "青霉菌为寄生菌，可寄生或腐生于多种有机质上。"
+        occurrenceRule: "生长正常的食用菌一般会发病，只有当培养料酸性过强、含水量低、空气干燥时会引起发病。"
+        prevention: "(1) 农业防治：拌料时加入干料重 1% 的生石灰。(2) 药剂防治：发病期喷施 50% 多？福？溴菌可湿性粉剂 800 倍液。"
+        morphology: "非空校验"
+        habits: "非空校验"
+        mushroomIds: [ 27, 3 ]
+      validation:
+        - contains: { "message": "操作成功" }
+        - eq: { "code": 0 }
+
+    # 编辑-最小化数据
+    - case_name: 编辑_仅必填字段
+      json:
+        id: 76
+        diseaseName: "test_minimal111"
+        itemType: "PEST"
+      validation:
+        - contains: { "message": "操作成功" }
+        - eq: { "code": 0 }
+
+    # 名称为空校验
+    - case_name: 编辑_名称为空
+      json:
+        id: 76
+        diseaseName: ""
+        itemType: "DISEASE"
+        brief: "测试简介"
+      validation:
+        - contains: { "message": "病虫害名称不能为空" }
+        - ne: { "code": 0 }
+
+    # 类型为空校验
+    - case_name: 编辑_类型为空
+      json:
+        id: 76
+        diseaseName: "test_pest_no_type"
+        brief: "测试简介"
+      validation:
+        - contains: { "message": "病虫害类型不能为空" }
+        - ne: { "code": 0 }
+    # ID为空校验
+    - case_name: 编辑_ID为空
+      json:
+        id:
+        diseaseName: "test_pest_no_type"
+        brief: "测试简介"
+      validation:
+        - contains: { "message": "病虫害ID不能为空" }
+        - ne: { "code": 0 }

@@ -1,0 +1,18 @@
+- baseInfo:
+    api_name: 点赞内容
+    url: /user/popsci/praiseContent
+    method: POST
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常点赞 - 使用固定的测试内容ID
+    - case_name: 点赞_科普内容
+      json:
+        contentType: 1
+        contentId: 1
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"

@@ -1,0 +1,24 @@
+- baseInfo:
+    api_name: 新增Banner
+    url: /admin/popsciBanner/addBanner
+    method: POST
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 正常新增 - Banner图
+    - case_name: 新增_Banner图
+      json:
+        bannerTitle: "test-食用菌科普宣传"
+        bannerUrl: "https://test-example.com/banner/test-001.jpg"
+        bannerType: 1
+        sortOrder: 1
+        status: 1
+        remark: "test-春季科普活动Banner"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+      extract:
+        newBannerId: $.data.bannerId

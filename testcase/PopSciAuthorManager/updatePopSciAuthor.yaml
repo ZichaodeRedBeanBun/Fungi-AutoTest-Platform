@@ -1,0 +1,20 @@
+- baseInfo:
+    api_name: 更新科普作者
+    url: /admin/popsciAuthor/updatePopSciAuthor
+    method: PUT
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 正常更新 - 使用新增时提取的ID
+    - case_name: 更新_修改作者信息
+      json:
+        userId: ${get_extract_data(newAuthorId)}
+        email: "test-updated-author@example.com"
+        affiliateUnit: "test-更新后的科研单位"
+        researchField: "test-更新后的研究领域"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"

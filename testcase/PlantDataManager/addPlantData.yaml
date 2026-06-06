@@ -1,0 +1,56 @@
+- baseInfo:
+    api_name: 新增种植数据
+    url: /user/plantData/addPlantData
+    method: POST
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常新增 - 使用种植计划ID
+    - case_name: 新增_完整环境数据记录
+      json:
+        planId: ${get_extract_data(newPlanId)}
+        recordTime: "2026-03-10 14:30:00"
+        envTemp: 22.5
+        envHumidity: 65.0
+        co2Concentration: 0.8
+        farmingOper: "test-通风换气，喷水保湿"
+        growthStatus: 1
+        diseaseStatus: "test-无病虫害"
+        inputCost: 150.0
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+      extract:
+        newDataId: $.data.dataId
+
+    # 异常场景1：缺少必填参数-planId
+    - case_name: 新增_缺少planId
+      json:
+        envTemp: 23.0
+        envHumidity: 60.0
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景2：温度超出合理范围
+    - case_name: 新增_温度过高
+      json:
+        planId: ${get_extract_data(newPlanId)}
+        envTemp: 100.0
+        envHumidity: 60.0
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景3：湿度为负数
+    - case_name: 新增_湿度为负数
+      json:
+        planId: ${get_extract_data(newPlanId)}
+        envTemp: 23.0
+        envHumidity: -10.0
+      validation:
+        - ne:
+            code: 0

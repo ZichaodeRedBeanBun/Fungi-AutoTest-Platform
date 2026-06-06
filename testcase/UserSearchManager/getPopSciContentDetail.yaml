@@ -1,0 +1,33 @@
+- baseInfo:
+    api_name: 获取科普内容详情
+    url: /user/search/getByContentId
+    method: GET
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常查询
+    - case_name: 查询_获取指定内容详情
+      params:
+        contentId: '30'
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+
+    # ID不存在
+    - case_name: 查询_内容ID不存在
+      params:
+        contentId: '999999'
+      validation:
+        - ne:
+            code: 0
+
+    # ID为空
+    - case_name: 查询_contentId为空
+      params:
+        contentId: ''
+      validation:
+        - ne:
+            code: 0

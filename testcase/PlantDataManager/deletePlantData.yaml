@@ -1,0 +1,41 @@
+- baseInfo:
+    api_name: 删除种植数据
+    url: /user/plantData/deletePlantData/${id}
+    method: DELETE
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常删除 - 使用新增时提取的ID，完成闭环
+    - case_name: 删除_指定数据ID
+      params:
+        id: '${get_extract_data(newDataId)}'
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "删除成功"
+
+    # 异常场景1：删除不存在的ID
+    - case_name: 删除_ID不存在
+      params:
+        id: '999999'
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景2：ID为空
+    - case_name: 删除_ID为空
+      params:
+        id: ''
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景3：ID格式错误
+    - case_name: 删除_ID格式错误
+      params:
+        id: 'abc'
+      validation:
+        - ne:
+            code: 0

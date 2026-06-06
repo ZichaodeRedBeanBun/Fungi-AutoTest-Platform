@@ -1,0 +1,48 @@
+- baseInfo:
+    api_name: 更新种植结果
+    url: /user/plantResult/updatePlantResult
+    method: PUT
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常更新 - 使用新增时提取的ID
+    - case_name: 更新_修改结果数据
+      json:
+        resultId: ${get_extract_data(newResultId)}
+        actualYield: 1900.0
+        actualIncome: 47500.0
+        qualityLevel: "特级品"
+        remark: "test-更新后的备注"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+
+    # 异常场景1：缺少必填参数-resultId
+    - case_name: 更新_缺少resultId
+      json:
+        actualYield: 1900.0
+        actualIncome: 47500.0
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景2：更新不存在的结果ID
+    - case_name: 更新_结果ID不存在
+      json:
+        resultId: 999999
+        actualYield: 2000.0
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景3：产量超过预期太多（异常值）
+    - case_name: 更新_产量异常高
+      json:
+        resultId: ${get_extract_data(newResultId)}
+        actualYield: 999999.0
+      validation:
+        - ne:
+            code: 0

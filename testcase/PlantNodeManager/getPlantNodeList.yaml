@@ -1,0 +1,33 @@
+- baseInfo:
+    api_name: 获取节点列表
+    url: /user/plantNode/getPlantNodeListByPlanId/{planId}
+    method: GET
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常查询
+    - case_name: 查询_获取指定计划的节点列表
+      params:
+        planId: '20'
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+
+    # 计划不存在
+    - case_name: 查询_计划ID不存在
+      params:
+        planId: '999999'
+      validation:
+        - ne:
+            code: 0
+
+    # ID为空
+    - case_name: 查询_planId为空
+      params:
+        planId: ''
+      validation:
+        - ne:
+            code: 0

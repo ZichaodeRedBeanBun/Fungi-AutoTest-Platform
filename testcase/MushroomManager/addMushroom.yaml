@@ -1,0 +1,62 @@
+- baseInfo:
+    api_name: 新增菌种
+    url: /admin/mushroom/addMushroom
+    method: POST
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 正常新增-完整信息
+    - case_name: 新增_完整菌种信息
+      json:
+        mushroomName: "test-松茸"
+        intro: "test-松茸是一种珍贵的野生食用菌"
+        otherDetail: "test-详细信息：主要分布在云南、四川等地"
+        contentMorphology: "test-形态特征：子实体中等至大型"
+        contentEnvironment: "test-环境要求：生长在海拔2000-4000米"
+        contentCultivation: "test-栽培技术：目前尚不能完全人工栽培"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+      extract:
+        newMushroomId: $.data.id
+
+    # 最小化数据
+    - case_name: 新增_仅必填字段
+      json:
+        mushroomName: "test-香菇"
+        intro: "test-常见的栽培食用菌"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+      extract:
+        newMushroomId: $.data.id
+
+    # 异常场景1：缺少必填参数-菌种名称
+    - case_name: 新增_缺少菌种名称
+      json:
+        intro: "test-只有简介没有名称"
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景2：缺少必填参数-简介
+    - case_name: 新增_缺少简介
+      json:
+        mushroomName: "test-只有名称没有简介"
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景3：菌种名称过长
+    - case_name: 新增_菌种名称过长
+      json:
+        mushroomName: "test-abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz"
+        intro: "test-名称过长的测试"
+      validation:
+        - ne:
+            code: 0

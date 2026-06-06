@@ -1,0 +1,24 @@
+- baseInfo:
+    api_name: 省份菌种产值查询
+    url: /user/data/categories
+    method: GET
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常查询
+    - case_name: 查询_正常
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+
+
+    # 验证返回数据结构
+    - case_name: 查询_验证数据格式
+      validation:
+        - eq:
+            code: 0
+        - ne:
+            data: null

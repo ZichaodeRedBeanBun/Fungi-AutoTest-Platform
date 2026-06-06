@@ -1,0 +1,83 @@
+- baseInfo:
+    api_name: 查询病虫害分页列表
+    url: /admin/diseasePest/getAllDiseasePests
+    method: POST
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 按名称搜索
+    - case_name: 查询_按名称模糊搜索
+      json:
+        pageNum: 1
+        pageSize: 10
+        diseaseName: "菇"
+        itemType: 1
+      validation:
+        - contains:
+            message: "操作成功"
+        - eq:
+            code: 0
+
+    # 无条件查询
+    - case_name: 查询_全部数据
+      json:
+        pageNum: 1
+        pageSize: 10
+      validation:
+        - contains:
+            message: "操作成功"
+        - eq:
+            code: 0
+
+    # 按类型筛选
+    - case_name: 查询_按病害类型
+      json:
+        pageNum: 1
+        pageSize: 20
+        itemType: 1
+      validation:
+        - contains:
+            message: "操作成功"
+        - eq:
+            code: 0
+
+    # 边界值-第一页
+    - case_name: 查询_第1页
+      json:
+        pageNum: 1
+        pageSize: 5
+      validation:
+        - contains:
+            message: "操作成功"
+        - eq:
+            code: 0
+
+    # 边界值-每页1条
+    - case_name: 查询_每页1条
+      json:
+        pageNum: 1
+        pageSize: 1
+      validation:
+        - contains:
+            message: "操作成功"
+        - eq:
+            code: 0
+
+    # 页码为0
+    - case_name: 查询_页码为0
+      json:
+        pageNum: 0
+        pageSize: 10
+      validation:
+        - ne:
+            code: 0
+
+    # 每页大小为0
+    - case_name: 查询_每页大小为0
+      json:
+        pageNum: 1
+        pageSize: 0
+      validation:
+        - ne:
+            code: 0

@@ -1,0 +1,58 @@
+- baseInfo:
+    api_name: 新增种植计划
+    url: /user/plantPlan/addPlantPlan
+    method: POST
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常新增 - 完整种植计划
+    - case_name: 新增_完整种植计划
+      json:
+        planName: "test-2026春季双孢蘑菇种植计划"
+        fungusType: "test-双孢蘑菇"
+        plantArea: 500.5
+        startTime: "2026-03-01 08:00:00"
+        endTime: "2026-06-30 18:00:00"
+        expectYield: 2000.0
+        expectIncome: 50000.0
+        status: 1
+        remark: "test-春季第一批种植计划"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "添加成功"
+      extract:
+        newPlanId: $.data.planId
+
+    # 最小化数据
+    - case_name: 新增_仅必填字段
+      json:
+        planName: "test-种植计划"
+        fungusType: "test-平菇"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "添加成功"
+      extract:
+        newPlanId: $.data.planId
+
+    # 异常场景1：缺少必填参数-计划名称
+    - case_name: 新增_缺少计划名称
+      json:
+        fungusType: "test-香菇"
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景2：缺少必填参数-菌种类型
+    - case_name: 新增_缺少菌种类型
+      json:
+        planName: "test-缺少类型的计划"
+      validation:
+        - ne:
+            code: 0
+
+

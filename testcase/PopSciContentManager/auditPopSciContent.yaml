@@ -1,0 +1,19 @@
+- baseInfo:
+    api_name: 审核科普内容
+    url: /admin/popsciContent/auditPopSciContent
+    method: PUT
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 审核通过 - 使用固定的测试内容ID（需要先手动创建）
+    - case_name: 审核_通过科普内容
+      json:
+        contentId: 1
+        auditStatus: 1
+        auditRemark: "test-审核通过，内容符合要求"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"

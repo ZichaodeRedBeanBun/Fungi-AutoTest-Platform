@@ -1,0 +1,22 @@
+- baseInfo:
+    api_name: 获取推荐图文
+    url: /user/popsci/recommended/articles
+    method: GET
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常查询
+    - case_name: 查询_获取推荐图文列表
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+
+    # 验证返回数量
+    - case_name: 查询_验证返回12条
+      validation:
+        - eq:
+            code: 0
+

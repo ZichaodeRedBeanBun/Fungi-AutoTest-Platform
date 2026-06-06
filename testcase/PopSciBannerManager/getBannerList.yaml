@@ -1,0 +1,37 @@
+- baseInfo:
+    api_name: 获取轮播图列表
+    url: /admin/popSciBanner/getAllBanners
+    method: POST
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 正常查询
+    - case_name: 查询_分页获取轮播图列表
+      json:
+        pageNum: 1
+        pageSize: 10
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+
+    # 筛选启用的轮播图
+    - case_name: 查询_仅显示启用状态
+      json:
+        pageNum: 1
+        pageSize: 10
+        status: 1
+      validation:
+        - eq:
+            code: 0
+
+    # 边界值-每页1条
+    - case_name: 查询_每页显示1条
+      json:
+        pageNum: 1
+        pageSize: 1
+      validation:
+        - eq:
+            code: 0

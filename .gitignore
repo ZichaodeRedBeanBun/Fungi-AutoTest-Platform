@@ -1,0 +1,148 @@
+# ============================================
+# 接口自动化测试项目 - .gitignore 配置
+# ============================================
+
+# --- 用户指定不上传的目录与文件 ---
+
+testcase/Business interface/
+testcase/ProductManager/
+testcase/Single interface/
+
+# 排除自动生成用例的 GUI 工具脚本
+base/new_testcase_tools.py
+base/new_tools.ui
+
+# 排除项目根目录下的所有 Markdown 说明文件（保留 README.md）
+*.md
+!README.md
+
+# ============================================
+# ⚠️ 敏感配置与运行时数据 (强烈建议排除) ⚠️
+# ============================================
+
+# 数据库配置、账号密码等敏感信息
+conf/config.ini
+conf/*.ini.example
+conf/*.ini.bak
+conf/*.ini.local
+
+# Token 提取文件（包含登录凭证 JWT Token）
+extract.yaml
+*.yaml.bak
+
+# 登录配置文件（可能包含账号密码）
+data/login*.yaml
+data/test_*.py
+
+# SQL 文件（数据库结构和真实数据）
+*.sql
+原数据表设计/
+
+# 测试数据文件（可能包含真实业务数据）
+data/*.xls
+data/*.xlsx
+data/*.csv
+data/sql/
+
+# 环境变量文件（可能包含密钥、API Key 等）
+.env
+.env.local
+.env.production
+.env.*
+
+# ============================================
+# 常规 Python/Pytest 项目建议排除项
+# ============================================
+
+# 虚拟环境
+venv/
+env/
+.venv/
+ENV/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Pytest 缓存
+.pytest_cache/
+cache/
+
+# 日志文件（可能包含敏感信息如 Token、用户数据等）
+logs/*.log
+logs/
+
+# 临时报告数据（包含测试结果、截图、敏感数据）
+report/temp/
+report/tmreport/
+report/results.xml
+report/allureReport/
+report/*.html
+report/*.pdf
+
+# IDE 配置 (可选，根据个人习惯决定是否上传)
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# OS 系统文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# mypy
+.mypy_cache/
+.dmypy.json
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# poetry
+poetry.lock
+
+# PEP 582
+__pypackages__/

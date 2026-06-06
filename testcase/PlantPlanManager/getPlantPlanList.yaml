@@ -1,0 +1,38 @@
+- baseInfo:
+    api_name: 获取种植计划列表
+    url: /user/plantPlan/getPlantPlanPage
+    method: POST
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常查询
+    - case_name: 查询_分页获取种植计划列表
+      json:
+        pageNum: 1
+        pageSize: 10
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+
+    # 按名称搜索
+    - case_name: 查询_按计划名称模糊搜索
+      json:
+        pageNum: 1
+        pageSize: 10
+        planName: "春季"
+      validation:
+        - eq:
+            code: 0
+
+    # 按状态筛选
+    - case_name: 查询_筛选执行中计划
+      json:
+        pageNum: 1
+        pageSize: 20
+        status: 1
+      validation:
+        - eq:
+            code: 0

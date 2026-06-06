@@ -1,0 +1,17 @@
+- baseInfo:
+    api_name: 删除科普内容
+    url: /admin/popsciContent/deletePopSciContent/${id}
+    method: DELETE
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 正常删除 - 使用固定的测试内容ID
+    - case_name: 删除_指定内容ID
+      params:
+        id: '1'
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "删除成功"

@@ -1,0 +1,17 @@
+- baseInfo:
+    api_name: 删除Banner
+    url: /admin/popsciBanner/deleteBanner/${id}
+    method: DELETE
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 正常删除 - 使用新增时提取的ID，完成闭环
+    - case_name: 删除_指定BannerID
+      params:
+        id: '${get_extract_data(newBannerId)}'
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "删除成功"

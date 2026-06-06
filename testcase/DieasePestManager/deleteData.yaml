@@ -1,0 +1,33 @@
+- baseInfo:
+    api_name: 删除病虫害
+    url: /admin/diseasePest/deleteDiseasePest/${id}   # 这里改成 ${id}
+    method: DELETE
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 正常删除
+    - case_name: 删除_正常
+      params:
+        id: '11'
+      validation:
+        - contains:
+            message: '删除成功'
+
+    # ID不存在
+    - case_name: 删除_ID不存在
+      params:
+        id: '999999'
+      validation:
+        - contains:
+            message: '数据不存在'
+        - ne:
+            code: 0
+
+    # ID为空
+    - case_name: 删除_ID为空
+      params:
+        id: ''
+      validation:
+        - ne:
+            code: 0

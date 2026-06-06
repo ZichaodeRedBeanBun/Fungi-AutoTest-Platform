@@ -1,0 +1,48 @@
+- baseInfo:
+    api_name: 更新种植数据
+    url: /user/plantData/updatePlantData
+    method: PUT
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常更新 - 使用新增时提取的ID
+    - case_name: 更新_修改环境数据
+      json:
+        dataId: ${get_extract_data(newDataId)}
+        envTemp: 23.5
+        envHumidity: 68.0
+        farmingOper: "test-更新后的农事操作"
+        remark: "test-更新备注"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+
+    # 异常场景1：缺少必填参数-dataId
+    - case_name: 更新_缺少dataId
+      json:
+        envTemp: 23.5
+        envHumidity: 65.0
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景2：更新不存在的数据ID
+    - case_name: 更新_数据ID不存在
+      json:
+        dataId: 999999
+        envTemp: 24.0
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景3：CO2浓度为负数
+    - case_name: 更新_CO2浓度为负
+      json:
+        dataId: ${get_extract_data(newDataId)}
+        co2Concentration: -0.5
+      validation:
+        - ne:
+            code: 0

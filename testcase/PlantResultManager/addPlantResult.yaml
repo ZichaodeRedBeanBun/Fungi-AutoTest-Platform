@@ -1,0 +1,52 @@
+- baseInfo:
+    api_name: 新增种植结果
+    url: /user/plantResult/addPlantResult
+    method: POST
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常新增 - 使用种植计划ID
+    - case_name: 新增_完整种植结果
+      json:
+        planId: ${get_extract_data(newPlanId)}
+        actualYield: 1800.0
+        actualIncome: 45000.0
+        qualityLevel: "一级品"
+        remark: "test-春季第一批收获结果"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+      extract:
+        newResultId: $.data.resultId
+
+    # 异常场景1：缺少必填参数-planId
+    - case_name: 新增_缺少planId
+      json:
+        actualYield: 1800.0
+        actualIncome: 45000.0
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景2：实际产量为负数
+    - case_name: 新增_产量为负数
+      json:
+        planId: ${get_extract_data(newPlanId)}
+        actualYield: -100.0
+        actualIncome: 45000.0
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景3：实际收入为负数
+    - case_name: 新增_收入为负数
+      json:
+        planId: ${get_extract_data(newPlanId)}
+        actualYield: 1800.0
+        actualIncome: -5000.0
+      validation:
+        - ne:
+            code: 0

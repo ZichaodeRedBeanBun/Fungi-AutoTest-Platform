@@ -1,0 +1,20 @@
+- baseInfo:
+    api_name: 更新Banner
+    url: /admin/popsciBanner/updateBanner
+    method: PUT
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 正常更新 - 使用新增时提取的ID
+    - case_name: 更新_修改Banner信息
+      json:
+        bannerId: ${get_extract_data(newBannerId)}
+        bannerTitle: "test-食用菌科普宣传修订版"
+        sortOrder: 2
+        remark: "test-更新后的备注"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"

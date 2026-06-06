@@ -1,0 +1,48 @@
+- baseInfo:
+    api_name: 更新种植计划
+    url: /user/plantPlan/updatePlantPlan
+    method: PUT
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(userToken)}
+  testCase:
+    # 正常更新 - 使用新增时提取的ID
+    - case_name: 更新_修改计划信息
+      json:
+        planId: ${get_extract_data(newPlanId)}
+        planName: "test-2026春季双孢蘑菇种植计划修订版"
+        plantArea: 600.0
+        expectYield: 2500.0
+        remark: "test-更新后的备注信息"
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+
+    # 异常场景1：缺少必填参数-planId
+    - case_name: 更新_缺少planId
+      json:
+        planName: "test-测试名称"
+        plantArea: 500.0
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景2：更新不存在的计划ID
+    - case_name: 更新_计划ID不存在
+      json:
+        planId: 999999
+        planName: "test-不存在的计划"
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景3：面积值为负数
+    - case_name: 更新_面积为负数
+      json:
+        planId: ${get_extract_data(newPlanId)}
+        plantArea: -100.0
+      validation:
+        - ne:
+            code: 0

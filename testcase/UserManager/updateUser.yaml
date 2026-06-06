@@ -1,0 +1,47 @@
+- baseInfo:
+    api_name: 更新用户信息
+    url: /admin/user/updateUser
+    method: PUT
+    header:
+      Content-Type: application/json;charset=UTF-8
+      Authorization: Bearer ${get_extract_data(adminToken)}
+  testCase:
+    # 正常更新 - 使用新增时提取的ID
+    - case_name: 更新_修改邮箱和简介
+      json:
+        userId: ${get_extract_data(newUserId)}
+        email: "test-updated@example.com"
+        introduction: "test-更新后的简介"
+        userStatus: 0
+      validation:
+        - eq:
+            code: 0
+        - contains:
+            message: "操作成功"
+
+    # 异常场景1：缺少必填参数-userId
+    - case_name: 更新_缺少userId
+      json:
+        email: "test-no-id@example.com"
+        userStatus: 0
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景2：更新不存在的用户ID
+    - case_name: 更新_用户ID不存在
+      json:
+        userId: 999999
+        email: "test-notexist@example.com"
+      validation:
+        - ne:
+            code: 0
+
+    # 异常场景3：邮箱格式错误
+    - case_name: 更新_邮箱格式错误
+      json:
+        userId: ${get_extract_data(newUserId)}
+        email: "invalid-email"
+      validation:
+        - ne:
+            code: 0
